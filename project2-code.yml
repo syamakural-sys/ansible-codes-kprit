@@ -32,7 +32,7 @@
 
           <h2>Architecture of Docker</h2>
 
-          <img src="docker image.webp"
+          <img src="docker.jpeg"
                alt="Docker Architecture"
                width="700">
           <h2>Done by:</h2>
@@ -43,7 +43,7 @@
         mode: '0644'
     - name: Copy Docker architecture image
       ansible.builtin.copy:
-        src: docker image.webp
-        dest: /var/www/html/docker image.webp
+        src: "docker.jpeg"
+        dest: /var/www/html/docker.jpeg
         mode: '0644'
         
