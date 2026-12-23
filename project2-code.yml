@@ -43,7 +43,7 @@
         mode: '0644'
     - name: Copy Docker architecture image
       ansible.builtin.copy:
-        src: docker-architecture.jpeg
+        src: docker image.webp
         dest: /var/www/html/docker-architecture.jpeg
         mode: '0644'
         
