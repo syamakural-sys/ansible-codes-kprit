@@ -1,0 +1,49 @@
+---
+- name: PB on project
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Install Apache
+      ansible.builtin.yum:
+        name: httpd
+        state: present
+
+    - name: Start and enable Apache
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: yes
+
+    - name: Add content to index.html
+      ansible.builtin.copy:
+        content: |
+          <html>
+          <body>
+          <h1>My college name is KPRIT</h1>
+          <h2>College Departments</h2>
+          <ul>
+              <li>Computer Science and Engineering</li>
+              <li>Electronics and Communication Engineering</li>
+              <li>Mechanical Engineering</li>
+              <li>Civil Engineering</li>
+              <li>Information Technology</li>
+          </ul>
+
+          <h2>Architecture of Docker</h2>
+
+          <img src="docker-architecture.jpeg"
+               alt="Docker Architecture"
+               width="700">
+          <h2>Done by:</h2>
+          <p>Laxmi Shree 24RA1A05D5</p>
+          </body>
+          </html>
+        dest: /var/www/html/index.html
+        mode: '0644'
+    - name: Copy Docker architecture image
+      ansible.builtin.copy:
+        src: docker-architecture.jpeg
+        dest: /var/www/html/docker-architecture.jpeg
+        mode: '0644'
+        
