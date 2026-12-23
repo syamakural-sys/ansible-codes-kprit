@@ -5,6 +5,6 @@
 
   tasks:
     - name: Install Apache web server
-      ansible.builtin.def:
+      ansible.builtin.dnf:
         name: httpd
         state: present
